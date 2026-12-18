@@ -1,0 +1,2 @@
+class CaseNotFoundError(Exception):
+    pass

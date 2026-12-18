@@ -1,10 +1,10 @@
 from app.models.cases import CaseStatusUpdate, CaseCreate, CaseResponse
 from app.repositories.case_repository import CaseRepository
+from app.core.exceptions import CaseNotFoundError
 from typing import List
 
 
-class CaseNotFoundError(Exception):
-    pass
+
 
 class CaseService():
 
