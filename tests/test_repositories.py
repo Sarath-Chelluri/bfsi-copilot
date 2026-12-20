@@ -1,5 +1,5 @@
 from app.repositories.case_repository import CaseRepository
-from app.models.cases import CaseResponse
+from app.models.cases import CaseResponse,CaseStatusUpdate
 import pytest
 
 
@@ -33,6 +33,14 @@ class TestCaseRepository:
                     status= "Reviewing",
                     risk_score= 0 
                     ))
+        self.dup_response = CaseResponse(
+                    id= 999,
+                    company_name= "Duplicate",
+                    fiscal_year= 9830,
+                    description= "This is a duplicate company",
+                    status= "Pending",
+                    risk_score= 10 
+                    )
         
         
     def test_create_case(self):        
@@ -50,7 +58,7 @@ class TestCaseRepository:
     def test_invalid_id_get_case(self):
         case = self.repo.get_case(555)
 
-        assert case == None
+        assert case is None
 
     def test_get_all_cases(self):
         cases = self.repo.get_all_cases()
@@ -64,14 +72,20 @@ class TestCaseRepository:
         assert cases == []
 
     def test_update_status(self):
-        status_before_update = self.acc_case.status
-        case = self.repo.update_status(self.acc_case.id, "Completed")
+        before_update = self.acc_case.model_copy(deep=True)
+        status_before_update = before_update.status
+        case = self.repo.update_status(self.acc_case.id, CaseStatusUpdate(status="Completed"))
 
         assert status_before_update != case.status
+        assert before_update.company_name == case.company_name
+        assert before_update.fiscal_year == case.fiscal_year
+        assert before_update.description == case.description
+        assert before_update.risk_score == case.risk_score
+        assert before_update.id == case.id
         assert case.status == "Completed"
         assert self.repo.cases[self.acc_case.id].status == "Completed"
 
     def test_update_status_empty_repo(self):
-        case = self.empty_repo.update_status(self.acc_case.id, "Completed")
+        case = self.empty_repo.update_status(self.acc_case.id, CaseStatusUpdate(status="Completed"))
 
-        assert case == None
+        assert case is None
