@@ -164,7 +164,7 @@ The latest test corrections have been reviewed. Run the complete suite to confir
 
 | Milestone | Scope | Status |
 | --- | --- | --- |
-| 0.1 | Verify existing software engineering foundations | Code review passed; final tests pending |
+| 0.1 | Verify existing software engineering foundations | Code review passed; final tests passed |
 | 0.2 | HTTP and concurrency | Planned |
 | 0.3 | PostgreSQL and transactions | Planned |
 | 0.4 | Reproducible service | Planned |
